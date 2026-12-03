@@ -1,0 +1,2 @@
+# The download helper is not part of the analysis, so GitHub leaves it out of the language count.
+05_scripts/** linguist-vendored

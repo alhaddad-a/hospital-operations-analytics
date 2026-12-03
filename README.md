@@ -55,6 +55,7 @@ hospital-operations-analytics/
 ├── README.md                     This file
 ├── LICENSE                       MIT licence; the data stays under the Open Government Licence
 ├── .gitignore
+├── .gitattributes                Keeps the download helper out of GitHub's language count
 ├── 01_data/
 │   ├── README.md                 Sources, links, naming rule
 │   ├── raw/                      Files as published, renamed only, never edited
