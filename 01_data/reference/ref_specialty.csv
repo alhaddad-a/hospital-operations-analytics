@@ -1,0 +1,24 @@
+specialty_code,specialty,specialty_short,specialty_group,specialty_sort
+C_100,General Surgery Service,General Surgery,Surgical,1
+C_101,Urology Service,Urology,Surgical,2
+C_110,Trauma and Orthopaedic Service,Trauma and Orthopaedics,Surgical,3
+C_120,Ear Nose and Throat Service,Ear Nose and Throat,Surgical,4
+C_130,Ophthalmology Service,Ophthalmology,Surgical,5
+C_140,Oral Surgery Service,Oral Surgery,Surgical,6
+C_150,Neurosurgical Service,Neurosurgery,Surgical,7
+C_160,Plastic Surgery Service,Plastic Surgery,Surgical,8
+C_170,Cardiothoracic Surgery Service,Cardiothoracic Surgery,Surgical,9
+C_502,Gynaecology Service,Gynaecology,Surgical,10
+C_300,General Internal Medicine Service,General Internal Medicine,Medical,11
+C_301,Gastroenterology Service,Gastroenterology,Medical,12
+C_320,Cardiology Service,Cardiology,Medical,13
+C_330,Dermatology Service,Dermatology,Medical,14
+C_340,Respiratory Medicine Service,Respiratory Medicine,Medical,15
+C_400,Neurology Service,Neurology,Medical,16
+C_410,Rheumatology Service,Rheumatology,Medical,17
+C_430,Elderly Medicine Service,Elderly Medicine,Medical,18
+X02,Other - Medical Services,Other medical,Other,19
+X03,Other - Mental Health Services,Other mental health,Other,20
+X04,Other - Paediatric Services,Other paediatric,Other,21
+X05,Other - Surgical Services,Other surgical,Other,22
+X06,Other - Other Services,Other services,Other,23

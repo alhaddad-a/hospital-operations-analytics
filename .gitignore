@@ -1,0 +1,19 @@
+# Large raw files: RTT CSVs are about 80 MB each. Rebuild them from 01_data/raw/rtt_zip.
+01_data/raw/rtt/*.csv
+
+# Power BI cache and backups
+*.pbix.bak
+.pbi/
+
+# Office lock and temporary files
+~$*
+*.tmp
+
+# Secrets and local settings
+.env
+*.pem
+.aws/
+
+# Windows
+Thumbs.db
+desktop.ini

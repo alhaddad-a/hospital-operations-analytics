@@ -1,0 +1,6 @@
+org_code,quarter_end,action,field,reported_value,trust_median,reason
+RKE,2024-12-31,Set to null,Available,2531.74,259.67,Available G&A about 10 times the trust's other quarters while occupied is unchanged (B8)
+RNU,2026-03-31,Set to null,Occupied,2.00,107.40,Occupied G&A of 2 against about 107 in every other quarter (B8)
+RDU,2024-09-30,Flag only,Both,829.78,1288.25,Same values in two quarters and about 450 beds below the trust's level; looks like a repeated partial return (B10)
+RDU,2024-12-31,Flag only,Both,829.78,1288.25,Same values in two quarters and about 450 beds below the trust's level; looks like a repeated partial return (B10)
+RRF,2024-12-31,Flag only,Both,184.18,526.90,Available and occupied both fall to about a third for one quarter; looks like a partial return (B10)

@@ -1,0 +1,6 @@
+part_type,part_description,part_label,pathway_stage,admission_type,part_sort,note
+Part_1A,Completed Pathways For Admitted Patients,Completed: admitted,Completed,Admitted,1,Clock stops in the month
+Part_1B,Completed Pathways For Non-Admitted Patients,Completed: non-admitted,Completed,Non-admitted,2,Clock stops in the month
+Part_2,Incomplete Pathways,Waiting list,Waiting,All,3,Snapshot at month end
+Part_2A,Incomplete Pathways with DTA,Waiting list: decision to admit,Waiting,Admitted,4,Part of Part_2. Never add to Part_2
+Part_3,New RTT Periods - All Patients,New referrals,New,All,5,Clock starts in the month. No week breakdown
