@@ -119,12 +119,26 @@ hospital-operations-analytics/
 - Applied steps are named in plain English and carry the data quality log ID they fix, for example `Remove England total rows (A1)`.
 - Columns use Title Case with spaces so they read well in visuals.
 
-## How to refresh
+## How to open the report
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows).
+2. Open `03_powerbi/hospital-operations-analytics.pbix`. The data is already loaded, so the report works straight away. No download or setup is needed.
+3. Use the Financial Year and Region slicers at the top of each page. Titles and subtitles update with the selection.
+
+To read the findings without Power BI, open `04_outputs/hospital-operations-report.pdf`.
+
+## How to reload the data
+
+Only needed to rebuild the model from the source files, for example when NHS England publishes new months.
 
 1. Download the files with `05_scripts/download_raw_data.ps1`, or by hand from `01_data/README.md`.
 2. Open `03_powerbi/hospital-operations-analytics.pbit`. Power BI asks for the parameters `RawDataFolder` and `ReferenceDataFolder`: enter the full paths of your copy of `01_data/raw` and `01_data/reference`.
 3. Select Load. A full load takes about 25 minutes; the RTT files take the longest.
 4. To refresh the `.pbix` instead, open it, change the same two parameters in Power Query (Manage parameters), then select Refresh.
+
+## Tools
+
+Power BI Desktop, Power Query (M), DAX.
 
 ## Licence
 
