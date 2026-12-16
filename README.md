@@ -28,15 +28,15 @@ These are associations across trusts, not proof of cause inside any one hospital
 
 ## Report
 
-Six pages, built to one grid and one colour rule: blue for the measure, grey for targets and reference lines. Each title states the finding. Titles and subtitles are DAX measures, so they stay true when a year or region is selected (for example, with London selected the Front Door chart title reads "January 2026 was the worst month: 389 patients a day waited 12 hours or more for a bed"). The titles below are for England, 2025-26.
+Six pages on one grid. Charts are grey, and NHS blue marks only the bars or months a title talks about; targets and reference lines are dashed grey. The Front Door page uses a statistical process control chart, the method NHS England recommends for monthly data. Each title states the finding. Titles and subtitles are DAX measures, so they stay true when a year or region is selected (for example, with London selected the Front Door chart title reads "January 2026 is the only month above the upper process limit: 389 patients a day"). The titles below are for England, 2025-26.
 
 | Page | Title |
 |---|---|
-| Overview | Demand rose 2%, but 12-hour waits for a bed rose 7% |
+| Overview | 12-hour waits for a bed grew three times as fast as A&E demand |
 | Front Door | 12-hour waits for a bed rose 7%, while admissions fell 1% |
 | Beds | Beds stay over 90% full in every quarter |
 | Exit | 1 in 7 beds holds a patient who is ready to leave |
-| Planned Care | The waiting list fell 6.8%, but those needing admission wait longer |
+| Planned Care | Waiting list down 6.8% since March 2024 |
 | Data Checks | What was checked, and what to read with care |
 
 ![Overview](04_outputs/screenshots/p1_overview.png)
@@ -124,7 +124,7 @@ hospital-operations-analytics/
 
 1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows).
 2. Open `03_powerbi/hospital-operations-analytics.pbix`. The data is already loaded, so the report works straight away. No download or setup is needed.
-3. Use the Financial Year and Region slicers at the top of each page. Titles and subtitles update with the selection.
+3. Use the Financial Year buttons and the Region slicer at the top of each page. Titles and subtitles update with the selection.
 
 To read the findings without Power BI, open `04_outputs/hospital-operations-report.pdf`.
 

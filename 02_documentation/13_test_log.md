@@ -40,6 +40,22 @@ This log records the final checks on the data model and the report. Each check h
 - Fixed trust counts in subtitles and footers now read "trusts that reported every month (114 in England)", which stays true under a region filter.
 - Where a reviewed headline is a judgement that cannot be rebuilt by rule (the region ratio and the specialty headline), the measure keeps it for England in 2025-26 and states a computed fact for any other selection.
 
-## 4. Open issues
+## 4. Design review checks
+
+After the design review (`10_report_specification.md`, section 7) the report was checked again with England, London and Midlands, and both years.
+
+| ID | Page | Check | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| R10 | Front Door | Control chart, England | Mean 1,513, limits 2,060 and 966; orange dots on January 2026 and August 2024 only | Same | Pass |
+| R11 | Front Door | Control chart, London | Limits recalculated for London; title names London's own month | "January 2026 is the only month above the upper process limit: 389 patients a day" | Pass |
+| R12 | All | Highlighted bars, England 2025-26 | Only the bars each title names are blue | First run: weekday, waiting list and specialty charts all blue (sort-column filter, `07_dax_measures.md` section 5). Rerun as expected | Pass after fix |
+| R13 | Planned Care | 52-week labels | Only March 2024 and March 2026 labelled | Same | Pass |
+| R14 | Planned Care | Admitted chart under a region filter | Title states the region's own gap; no line below the 30% axis start | London: "trail non-admitted by 19 points"; lowest region value 34.9% | Pass |
+| R15 | All | Titles and subtitles fit on their lines | No title or subtitle cut off; no scrollbar on the specialty chart | First run: two subtitles cut off and the specialty chart scrolled. Shortened. Rerun as expected | Pass after fix |
+| R16 | Overview | Title under a region filter | Ratio only when both rose and waits grew at least twice as fast | England: "three times"; Midlands: "eight times"; London: "12-hour waits for a bed stayed level and A&E demand rose 2%" | Pass |
+
+R3 and R4 above were run on the earlier monthly column chart, which R10 and R11 replace.
+
+## 5. Open issues
 
 None.

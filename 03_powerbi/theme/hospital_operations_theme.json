@@ -1,6 +1,6 @@
 {
   "name": "Hospital Operations Analytics",
-  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "dataColors": ["#005EB8", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
   "foreground": "#191919",
   "foregroundNeutralSecondary": "#666666",
   "foregroundNeutralTertiary": "#8c8c8c",

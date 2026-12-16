@@ -1,13 +1,13 @@
 # Hospital Operations and Performance Analytics: DAX Measures
 
-Status: version 2.0, updated after the final review (new folders `6 Labels` and `7 Titles`, and the tests in section 4). This document lists every measure in the model, the DAX patterns behind them, and the test each one passed before it was used in a visual. The rules they follow are in `05_kpi_definitions.md`.
+Status: version 2.1, updated after the design review (new folder `8 SPC` and the `Colour …` measures; tests in section 4). This document lists every measure in the model, the DAX patterns behind them, and the test each one passed before it was used in a visual. The rules they follow are in `05_kpi_definitions.md`.
 
 ## 1. Conventions
 
 | Rule | How it is applied |
 |---|---|
-| One home for measures | All 93 measures live in the table `_Measures`. Its only column is hidden, so the table shows as a measure table |
-| Folders | `1 Front Door`, `2 Beds`, `3 Exit`, `4 Planned Care`, `5 Data Checks`, `6 Labels`, `7 Titles` (hidden) |
+| One home for measures | All 104 measures live in the table `_Measures`. Its only column is hidden, so the table shows as a measure table |
+| Folders | `1 Front Door`, `2 Beds`, `3 Exit`, `4 Planned Care`, `5 Data Checks`, `6 Labels`, `7 Titles` (hidden), `8 SPC` |
 | Names | Each KPI measure has the exact KPI name from `05_kpi_definitions.md`. Units go in the name: `%`, `per Day`, `Rate` |
 | Descriptions | Every measure has a description. KPI measures start with their KPI number, so a report user can hover and read the rule; label and title measures say where they are used |
 | Formats | Counts `#,0`; shares `0.0%` (52-week share `0.00%`); rates per 1,000 `0.0`; ratio `0.00`; cost `£#,0.0,,"m"` |
@@ -108,7 +108,14 @@ Status: version 2.0, updated after the final review (new folders `6 Labels` and 
 | Label G&A Bed Occupancy vs PY | In percentage points; under 0.05 points reads "no change on 2024-25" |
 | Label Delayed Patients vs PY | "up 2.6% on 2024-25" (card filter Stable Discharge) |
 | Label RTT Waiting List vs PY | Last quarter end of the year against a year earlier: "down 5.4% on March 2025" (card filter Stable RTT) |
-| Colour 12-Hour Waits Peak Month | Hex colour for the Front Door monthly bars: `#174A85` for the month with the most 12-hour waits a day in the chart, `#257DE0` for the others |
+| Colour Region Wait Rate | Front Door region bars: `#005EB8` for the highest region and any region at 2.5 times the lowest or more, grey `#BFC5CC` for the others |
+| Colour Beds Open Quarter | Beds open bars: blue for the latest quarter and the same quarter a year earlier |
+| Colour Weekday Discharges | Weekday bars: blue for the highest and lowest day |
+| Colour Delay Reason | Delay reason bars: blue for the largest reason |
+| Colour Waiting List Month | Waiting list bars: blue for the peak and the latest quarter end |
+| Colour Specialty Lowest | Specialty bars: blue for the lowest three |
+
+Each colour measure builds its list of bars over the chart's sort column as well as its label column (for example `Weekday Number` with `ALLSELECTED ( dim_date )`), because a visual sorted by a hidden column keeps that column as a filter (section 5).
 
 The four "vs PY" labels for a year with no earlier data return "no 2023-24 data to compare" rather than blank, because a blank card reference label shows the text "(Blank)".
 
@@ -121,10 +128,10 @@ Hidden measures that return the text of page titles, chart titles and subtitles,
 | Title Area | Helper: "England", the selected region, or the selected trust | England |
 | Title Prefix | Helper, kept blank: the page subtitle names the area | (blank) |
 | Title Page Subtitle Overview; Title Page Subtitle | Context line under each page title | "118 acute trusts in England. …" |
-| Title Overview | Overview page | "Demand rose 2%, but 12-hour waits for a bed rose 7%" |
+| Title Overview | Overview page. Names the ratio of the two growth rates in words when both rose and waits grew at least twice as fast; otherwise states both changes | "12-hour waits for a bed grew three times as fast as A&E demand" |
 | Title Overview Trend; Title Overview Trend Subtitle | Overview line chart. "every winter" only if December to February is above demand in every year | "12-hour waits rise above demand every winter" |
 | Title Front Door | Front Door page | "12-hour waits for a bed rose 7%, while admissions fell 1%" |
-| Title Front Door Peak | Monthly chart: peak month and its value | "January 2026 was the worst month: 2,307 patients a day …" |
+| Title Front Door SPC | Control chart: the months above the upper process limit | "January 2026 is the only month above the upper process limit: 2,307 patients a day" |
 | Title Front Door Regions | Region chart. Reviewed headline for 2025-26; otherwise highest region and its ratio to the lowest | "Three regions have about three times North East and Yorkshire's rate" |
 | Title Front Door 4 Hour | Latest month against the 78% target | "4-hour performance reached 74.9% in March 2026, below the 78% target" |
 | Title Beds | Whole percentage occupancy stayed above in every quarter | "Beds stay over 90% full in every quarter" |
@@ -136,11 +143,24 @@ Hidden measures that return the text of page titles, chart titles and subtitles,
 | Title Exit Delayed | Change between the last two years; "highest from January to March" only if true in every year | "Delayed patients rose 2.6% and are highest from January to March" |
 | Title Exit Weekday | Lowest weekday against the highest | "Sunday discharges are less than half of Friday's" |
 | Title Exit Reasons | Largest reason group and its share | "Capacity outside the hospital is the largest delay reason, at a third" |
-| Title Planned Care | Change in the waiting list, first to last quarter end, stable trusts | "The waiting list fell 6.8%, but those needing admission wait longer" |
+| Title Planned Care | Change in the waiting list, first to last quarter end, stable trusts | "Waiting list down 6.8% since March 2024" |
 | Title Planned Care List | Peak quarter end and latest size | "The waiting list peaked in June 2024, then fell to 6.33 million" |
 | Title Planned Care 52 Week | Latest share against the 1% target | "52-week waits fell to 1.4% of the list, still above the 1% target" |
-| Title Planned Care Admitted; … Admitted Subtitle | Whether admitted patients wait longer, and whether the gap widened | "Patients needing admission wait longer, and the gap widened" |
-| Title Planned Care Specialties; … Specialties Subtitle | Reviewed headline for England 2025-26; otherwise the lowest specialty | "Oral surgery, plastic surgery and orthopaedics rank lowest" |
+| 52-Week Share End Points | Helper series: the 52-week share at the first and last quarter end only, so the chart labels just those two points | 4.3%, 1.4% |
+| Title Planned Care Admitted; … Admitted Subtitle | Gap in percentage points between non-admitted and admitted 18-week shares at the latest quarter end | "Admitted patients still trail non-admitted by 20 points" |
+| Title Planned Care Specialties; … Specialties Subtitle | Reviewed headline for England 2025-26; otherwise the lowest specialty | "Oral, plastic and orthopaedic surgery rank lowest" |
+
+### 8 SPC
+
+Measures for the Front Door statistical process control chart (XmR chart, NHS England Making Data Count). Each one works over the months in the chart, so the limits follow the Region filter.
+
+| Measure | What it returns |
+|---|---|
+| SPC 12-Hour Waits Mean | Average of 12-hour waits a day over the months in the chart |
+| SPC 12-Hour Waits Moving Range (hidden) | Average absolute change from one month to the next |
+| SPC 12-Hour Waits Upper Limit | Mean plus 2.66 times the average moving range |
+| SPC 12-Hour Waits Lower Limit | Mean minus 2.66 times the average moving range, not below 0 |
+| SPC 12-Hour Waits Outside Limits | The month's value when it is above the upper or below the lower limit; blank otherwise. Drawn as orange markers |
 
 ## 3. Key patterns
 
@@ -277,8 +297,11 @@ Each measure was run with a DAX query against the model and compared with its re
 | Check Bed Rows Flagged | All | 19 | 19 | Yes |
 | Label … vs PY (four measures) | 2025-26; 2024-25 | up 2.2%, up 7.3%, no change, up 2.6%; "no 2023-24 data to compare" | Findings F1, F5, F12, F18 | Yes |
 | Label RTT Waiting List vs PY | 2025-26; 2024-25 | down 5.4% on March 2025; down 1.5% on March 2024 | 6,331,403 against 6,692,961 | Yes |
-| Colour 12-Hour Waits Peak Month | 24 months, acute | Only January 2026 returns `#174A85` | 2,306.9 a day, the highest month | Yes |
-| 28 title measures | England 2025-26; London; Midlands; 2024-25 | Every England 2025-26 title equals the reviewed text; London and Midlands titles state each region's own figures | Test R9 in `13_test_log.md` | Yes |
+| SPC 12-Hour Waits Mean; Upper Limit; Lower Limit | 24 months, acute | 1,513.0; 2,060.4; 965.6 | Hand calculation from the 24 monthly values and their 23 moving ranges | Yes |
+| SPC 12-Hour Waits Outside Limits | 24 months, acute | January 2026 (2,306.9, above); August 2024 (919.2, below) | The same hand calculation | Yes |
+| Colour … (six measures) | England 2025-26 | Blue: North West, Midlands, London; Q4 2024-25 and Q4 2025-26; Friday and Sunday; Capacity; June 2024 and March 2026; Oral Surgery, Plastic Surgery, Trauma and Orthopaedics | The bars each title names | Yes |
+| 52-Week Share End Points | 9 quarter ends, stable trusts | Values only for March 2024 (4.3%) and March 2026 (1.4%) | First and last quarter end | Yes |
+| Title measures | England 2025-26; London; Midlands; 2024-25 | Every England 2025-26 title equals the reviewed text; London and Midlands titles state each region's own figures | Test R9 in `13_test_log.md` | Yes |
 
 The measures used in the analysis were also run by trust, by region and by month or quarter (`09_analysis.md`). Type 1 attendances by region add up to the England total (`06_data_model.md`, section 7). The report itself was then tested through its visuals, with the year and region slicers changed (`13_test_log.md`).
 
@@ -292,7 +315,8 @@ The measures used in the analysis were also run by trust, by region and by month
 | Reporting Trusts Beds | Counted trusts with an all-zero return (B9) as reporting | Counts rows that are not "Missing submission (B9)" |
 | Delayed Share of Beds % | Trusts with an all-zero bed return had delayed patients but 0 beds, which raised the share | Fixed at source by B9: those beds are now blank and the trust drops out |
 | KPI 4 reference value | The reference left booked attendances out of the denominator. The measure follows the written formula | Reference value corrected in `05_kpi_definitions.md` |
-| Colour 12-Hour Waits Peak Month | Every bar turned dark. The peak was searched over the months with each bar's own month filter still in place, so every month matched itself | `CALCULATE ( MAXX ( VALUES ( Month Start ), … ), ALLSELECTED ( dim_date ) )` |
+| Colour 12-Hour Waits Peak Month (since replaced by the control chart) | Every bar turned dark. The peak was searched over the months with each bar's own month filter still in place, so every month matched itself | `CALCULATE ( MAXX ( VALUES ( Month Start ), … ), ALLSELECTED ( dim_date ) )` |
+| Colour Weekday Discharges; Colour Waiting List Month; Colour Specialty Lowest | Every bar stayed blue. These charts sort by a hidden column (`Weekday Number`, `Year Month Sort`, `Specialty Sort`), and that column stays in the filter, so `ALLSELECTED` on the label column alone still saw one bar | The list of bars is built over the sort column with `ALLSELECTED ( dim_date )`, or with `REMOVEFILTERS ( dim_specialty )` |
 | Label … vs PY | For 2024-25 the cards showed the text "(Blank)" | The measure returns "no 2023-24 data to compare" |
 | Title Planned Care Specialties Subtitle | Read "Lowest 7 of 7": the chart's own Top N filter limited the specialties the measure counted, and `REMOVEFILTERS ( dim_specialty )` did not lift it | Total counted with `COUNTROWS ( ALL ( dim_specialty ) )` |
 | Title measures | Two measures failed to save: `Top` and `Name` are reserved words in DAX and cannot be variable names | Variables renamed `Pk` and `GroupName` |
